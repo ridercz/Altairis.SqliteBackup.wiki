@@ -13,6 +13,27 @@ By registering the appropriate services, the application will periodically backu
 
 ## Getting started
 
-* [Configuring local backup](Local-Backup)
-* [Configuring external backup](External-Backup) using HTTP file upload
-* [Configuring cloud backup](Cloud-Backup) to Microsoft Azure Storage
+Enabling local backup is extremely simple. This is the fairly typical code to be added to service registration section of `Program.cs`:
+
+```cs
+builder.Services.AddSqliteBackup(builder.Configuration.GetConnectionString("DefaultConnection"))
+    .WithGZip()
+    .WithHttpUpload("http://localhost:5000/receive-file")
+    .WithAzureStorageUpload(builder.Configuration.GetConnectionString("AzureStorageSAS"))
+    .WithFileCleanup("*.bak.gz", 3);
+```
+
+This code uses all the common features with sensible defaults and will:
+
+* Take care for database specified by connection string `DefaultConnection`.
+* Backup the database once per day, while checking for backup every 15 minutes.
+* Store the backup and related files in the same folder where the original database file is stored.
+* Compress the backup with GZip to make them smaller ([more](Backup-Processors/GZipProcessor)).
+* Upload the backup file to specified URL ([more](Backup-Processors/HttpUploadProcessor)). Here the backup goes to the same application it backs up, which does not make any sense. Usually it would be some different app on different server.
+* Upload the backup file to Azure Storage specified by connection string `AzureStorageSAS` ([more](Backup-Processors/AzureStorageUploadProcessor)).
+* Delete older `*.bak.gz` files, retaining only three newest ones ([more](Backup-Processors/FileCleanupProcessor)).
+
+## Further reading
+
+* [Backup Service](Backup-Service) - how the core backup service works and how it can be configured.
+* [Backup Processors](Backup-Processors) - how to configure pipeline for processing the backups, ie. to upload them somewhere.
