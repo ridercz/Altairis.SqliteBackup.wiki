@@ -13,7 +13,7 @@ By registering the appropriate services, the application will periodically backu
 
 ## Getting started
 
-Enabling local backup is extremely simple. This is the fairly typical code to be added to service registration section of `Program.cs`:
+Enabling backup is extremely simple. This is the fairly typical code to be added to service registration section of `Program.cs`:
 
 ```cs
 builder.Services.AddSqliteBackup(builder.Configuration.GetConnectionString("DefaultConnection"))
