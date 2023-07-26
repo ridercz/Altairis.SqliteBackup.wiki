@@ -45,4 +45,4 @@ The connection string expected as the `connectionString` parameter would be:
 
 ie.:
 
-    AccountName=https://mysqlitebackup.blob.core.windows.net;SharedAccessSignature=sp=acw&st=2023-07-26T18:09:22Z&se=9999-07-27T02:09:22Z&spr=https&sv=2022-11-02&sr=c&sig=XXXXX
+    BlobEndpoint=https://mysqlitebackup.blob.core.windows.net;SharedAccessSignature=sp=acw&st=2023-07-26T18:09:22Z&se=9999-07-27T02:09:22Z&spr=https&sv=2022-11-02&sr=c&sig=XXXXX
