@@ -41,8 +41,8 @@ There are many ways how to get the SAS key. One quite universal is trough [Azure
 
 The connection string expected as the `connectionString` parameter would be:
 
-    AccountName=<storage_account_name>;SharedAccessSignature=<sas_token>
+    BlobEndpoint=https://<storage_account_name>.blob.core.windows.net;SharedAccessSignature=<sas_token>
 
 ie.:
 
-    AccountName=mysqlitebackup;SharedAccessSignature=sp=acw&st=2023-07-26T18:09:22Z&se=9999-07-27T02:09:22Z&spr=https&sv=2022-11-02&sr=c&sig=XXXXX
+    AccountName=https://mysqlitebackup.blob.core.windows.net;SharedAccessSignature=sp=acw&st=2023-07-26T18:09:22Z&se=9999-07-27T02:09:22Z&spr=https&sv=2022-11-02&sr=c&sig=XXXXX
