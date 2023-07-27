@@ -37,3 +37,4 @@ This code uses all the common features with sensible defaults and will:
 
 * [Backup Service](Backup-Service) - how the core backup service works and how it can be configured.
 * [Backup Processors](Backup-Processors) - how to configure pipeline for processing the backups, ie. to upload them somewhere.
+* [Health Check](Health-check) - how to monitor that the backup was successful.
