@@ -25,7 +25,7 @@ If possible, use SAS (shared access signatures) instead of account key. In case 
 
 ### Configure the processor
 
-To limit the rights needed for SAS token, set `CreateContainer` in options to `false`. Then create the contained manually.
+To limit the rights needed for SAS token, set `CreateContainer` in options to `false`. Then create the container manually.
 
 ### Get the SAS key
 
